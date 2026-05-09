@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 Happy Mother's Day! 
 
-Thank you for being such a beautiful presence in our lives. Your kindness, strength, and love have shaped us in more ways than words can ever describe. Today, we celebrate you and the incredible warmth you bring to everyone around you. 
+Thank you for being such a beautiful presence in my life. Your kindness, strength, and love have shaped me in more ways than words can ever describe. Today, I celebrate you and the incredible warmth you bring to everyone around you. 
 
-Thank you for the guidance, the laughter, and the selfless care you give so freely. You are a true inspiration and a blessing to this family. We hope your day is as bright and wonderful as you are!
+Thank you for the guidance, the laughter, and the selfless care you give so freely. You are a true inspiration and a blessing to me. I hope your day is as bright and wonderful as you are!
 
-With all our love and gratitude ❤️`;
+With all my love and gratitude ❤️`;
 
         letterPreview.textContent = content;
         mainContent.classList.add('show-content');
@@ -180,22 +180,22 @@ With all our love and gratitude ❤️`;
 
 Happy Mother's Day! 
 
-Thank you for being such a beautiful presence in our lives. Your kindness, strength, and love have shaped us in more ways than words can ever describe. Today, we celebrate you and the incredible warmth you bring to everyone around you. 
+Thank you for being such a beautiful presence in my life. Your kindness, strength, and love have shaped me in more ways than words can ever describe. Today, I celebrate you and the incredible warmth you bring to everyone around you. 
 
-Thank you for the guidance, the laughter, and the selfless care you give so freely. You are a true inspiration and a blessing to this family. We hope your day is as bright and wonderful as you are!
+Thank you for the guidance, the laughter, and the selfless care you give so freely. You are a true inspiration and a blessing to me. I hope your day is as bright and wonderful as you are!
 
-With all our love and gratitude ❤️`;
+With all my love and gratitude ❤️`;
 
-    const hindiContent = `हमारी प्यारी और सबसे खास महिला के लिए,
+    const hindiContent = `मेरी प्यारी माँ के लिए,
 
 मदर्स डे की ढेर सारी शुभकामनाएँ! 🌸
 
-आप हमारे जीवन की वो मिठास हैं जिसके बिना सब अधूरा है। आपकी ममता, आपका साथ और वो अनमोल प्यार... इसे शब्दों में बयां करना नामुमकिन है। आप सिर्फ हमारा ख्याल ही नहीं रखतीं, बल्कि अपनी मुस्कुराहट से हमारे घर को खुशियों से भर देती हैं।
+आप मेरे जीवन की वो मिठास हैं जिसके बिना सब अधूरा है। आपकी ममता, आपका साथ और वो अनमोल प्यार... इसे शब्दों में बयां करना नामुमकिन है। आप सिर्फ मेरा ख्याल ही नहीं रखतीं, बल्कि अपनी मुस्कुराहट से मेरी दुनिया को खुशियों से भर देती हैं।
 
-हर छोटी-बड़ी बात पर हमारा साथ देने के लिए और बिना किसी स्वार्थ के हमें इतना प्यार देने के लिए बहुत-बहुत शुक्रिया। आप हमारे परिवार का सबसे बड़ा आशीर्वाद हैं। हम दुआ करते हैं कि आपका हर दिन खुशियों से भरा हो!
+हर छोटी-बड़ी बात पर मेरा साथ देने के लिए और बिना किसी स्वार्थ के मुझे इतना प्यार देने के लिए बहुत-बहुत शुक्रिया। आप मेरे जीवन का सबसे बड़ा आशीर्वाद हैं। मैं दुआ करता हूँ कि आपका हर दिन खुशियों से भरा हो!
 
 बहुत सारा प्यार और सम्मान,
-आपका अपना फेवरेट ❤️`;
+आपका अपना ❤️`;
 
     translateBtn.addEventListener('click', () => {
         isHindi = !isHindi;
