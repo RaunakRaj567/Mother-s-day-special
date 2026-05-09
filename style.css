@@ -1,0 +1,312 @@
+:root {
+    --dusty-rose: #E8A0BF;
+    --warm-gold: #F4C87A;
+    --sage-green: #A8C5A0;
+    --cream: #FFF8F0;
+    --white: #FFFFFF;
+    --text-dark: #4A4A4A;
+    --text-light: #7D7D7D;
+    --font-heading: 'Dancing Script', cursive;
+    --font-body: 'Playfair Display', serif;
+    --font-ui: 'Inter', sans-serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #FFE5E5 0%, #FFF8F0 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+/* Falling Petals */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.petal {
+    position: absolute;
+    background-color: #ffc0cb;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translate(0, -10%) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translate(100px, 110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.bloom-text {
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    color: var(--dusty-rose);
+    margin-bottom: 20px;
+}
+
+.bloom-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0);
+    animation: bloom 0.8s forwards;
+}
+
+@keyframes bloom {
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+.heart-icon {
+    width: 60px;
+    height: 60px;
+    color: var(--dusty-rose);
+    margin: 20px auto;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+.entry-box {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeInUp 1s 2s forwards;
+}
+
+.gold-btn {
+    background: var(--warm-gold);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.gold-btn:hover { transform: scale(1.05); background: #e5b86a; }
+
+/* Main Content Reveal */
+.hidden-content {
+    visibility: hidden;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 1s ease;
+}
+
+.show-content {
+    visibility: visible;
+    opacity: 1;
+    height: auto;
+    padding-bottom: 100px;
+}
+
+/* Letter Section */
+.section { padding: 100px 20px; }
+
+.container { max-width: 800px; margin: 0 auto; }
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--dusty-rose);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.letter-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.translate-btn {
+    background: transparent;
+    border: 1px solid var(--dusty-rose);
+    color: var(--dusty-rose);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(232, 160, 191, 0.2);
+}
+
+.translate-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 20, 147, 0.2),
+        #FF1493,
+        rgba(255, 20, 147, 0.2),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: neonHighlight 4s infinite; /* 2s movement + 2s gap */
+    filter: blur(2px);
+}
+
+@keyframes neonHighlight {
+    0% { left: -150%; }
+    50% { left: 150%; } /* Move across in 2 seconds */
+    100% { left: 150%; } /* Wait for 2 seconds */
+}
+
+.translate-btn:hover {
+    background: var(--dusty-rose);
+    color: white;
+}
+
+.parchment {
+    background: #fdf6e3;
+    padding: 60px;
+    border-radius: 5px;
+    min-height: 400px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05), inset 0 0 100px rgba(0,0,0,0.05);
+    border: 1px solid #e0d5b5;
+}
+
+.letter-preview {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: #5d4a3e;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+.letter-preview.hindi-font {
+    font-family: 'Kalam', cursive;
+    font-size: 1.8rem;
+}
+
+.wax-seal-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.wax-seal {
+    width: 60px;
+    height: 60px;
+    background: #b22222;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font-family: serif;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.wax-seal::after { content: 'M'; }
+
+/* Footer Note */
+.footer-note {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.footer-note p {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--dusty-rose);
+    margin-bottom: 20px;
+}
+
+.celebrate-btn {
+    background: var(--dusty-rose);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+/* Decorative Rose */
+.floral-corner {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background-image: url('rose.png'); /* User should save their image as rose.png */
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.9;
+}
+
+.top-left { top: -20px; left: -20px; transform: rotate(0deg); }
+.bottom-right { bottom: -20px; right: -20px; transform: rotate(180deg); }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .bloom-text { font-size: 3.5rem; }
+    .parchment { padding: 30px; }
+    .letter-preview { font-size: 1.5rem; }
+    .floral-corner { width: 150px; height: 150px; }
+}

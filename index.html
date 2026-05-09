@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter to Mom | Happy Mother's Day</title>
+    <meta name="description" content="A heartfelt, interactive tribute for the best mom in the world.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Falling Petals Container -->
+    <div id="petals-container" class="petals-container"></div>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1 class="bloom-text" id="hero-title">Happy Mother's Day</h1>
+            <div class="heart-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <p class="subtitle">For the woman who made me who I am</p>
+            
+            <div class="entry-box">
+                <button id="open-tribute" class="gold-btn">Open My Heart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden-content">
+        <!-- Letter Section -->
+        <section id="letter-section" class="section">
+            <div class="container">
+                <h2 class="section-title">A Letter to You</h2>
+                <div class="letter-builder">
+                    <div class="letter-actions">
+                        <button id="translate-btn" class="translate-btn">Translate to Hindi / हिंदी में अनुवाद करें</button>
+                    </div>
+                    <div class="parchment" id="parchment">
+                        <div id="letter-preview" class="letter-preview"></div>
+                        <!-- We keep the textarea hidden but it's used for the flow -->
+                        <textarea id="letter-input" style="display:none;"></textarea>
+                        
+                        <div class="wax-seal-container">
+                            <div class="wax-seal">
+                                <div class="seal-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-note">
+                    <p>Made with 💗 for the best mom in the world</p>
+                    <button id="celebrate-btn" class="celebrate-btn">Celebrate Her!</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="mothers-day-song.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Decorative Elements (Fixed version) -->
+    <div class="floral-corner top-left"></div>
+    <div class="floral-corner bottom-right"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
