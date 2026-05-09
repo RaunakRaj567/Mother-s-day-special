@@ -12,7 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Falling Petals
     const petalsContainer = document.getElementById('petals-container');
+    const isMobile = window.innerWidth < 768;
+    const petalCount = isMobile ? 12 : 25;
+
     function createPetal() {
+        if (petalsContainer.children.length >= petalCount) return;
         const petal = document.createElement('div');
         petal.classList.add('petal');
         const size = Math.random() * 15 + 10;
@@ -28,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
             createPetal();
         });
     }
-    for (let i = 0; i < 20; i++) setTimeout(createPetal, Math.random() * 5000);
+    for (let i = 0; i < petalCount; i++) setTimeout(createPetal, Math.random() * 5000);
 
     // 3. Music Logic
     const bgMusic = document.getElementById('bg-music');
@@ -109,7 +113,8 @@ With all our love and gratitude ❤️`;
             ctx.fill();
         }
         explode() {
-            for (let i = 0; i < 50; i++) {
+            const particleCount = isMobile ? 25 : 50;
+            for (let i = 0; i < particleCount; i++) {
                 particles.push(new Particle(this.x, this.y, this.color));
             }
         }
